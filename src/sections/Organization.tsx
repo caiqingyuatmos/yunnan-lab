@@ -2,8 +2,10 @@ import Reveal from "../components/Reveal";
 import SectionHeading from "../components/SectionHeading";
 import { ACADEMIC_COMMITTEE, INTROS, ORG_CHART } from "../data/content";
 
+const LINE = "bg-[#093e72]/25";
+
 export default function Organization() {
-  const { top, mid, rooms, office, base } = ORG_CHART;
+  const { top, mid, rooms, base } = ORG_CHART;
   const chairs = ACADEMIC_COMMITTEE.filter((m) => m.role !== "委员");
   const members = ACADEMIC_COMMITTEE.filter((m) => m.role === "委员");
 
@@ -12,64 +14,67 @@ export default function Organization() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <SectionHeading num="03" en="Organization" title="组织框架" intro={INTROS.organization} />
 
-        <div className="mx-auto max-w-4xl">
-          <Reveal>
+        <Reveal>
+          <div className="mx-auto max-w-4xl">
             <div className="mx-auto w-fit border border-[#093e72]/25 bg-white/70 px-8 py-5 text-center">
               <p className="eyebrow text-[#093e72]/60">Academic Committee</p>
               <p className="mt-1.5 font-serif-sc text-[22px] font-semibold text-[#0b2440]">{top.name}</p>
               <p className="mt-1 text-[14.5px] text-[#0b2440]/60">{top.note}</p>
             </div>
-          </Reveal>
 
-          <Connector />
+            <Connector />
 
-          <Reveal>
             <div className="mx-auto w-fit bg-[#093e72] px-10 py-6 text-center shadow-[0_20px_50px_-24px_rgba(6,26,48,0.6)]">
               <p className="eyebrow text-[#8cb4e7]">Directorate</p>
               <p className="mt-1.5 font-serif-sc text-[22px] font-semibold text-[#f3f0ec]">{mid.name}</p>
               <p className="mt-1 text-[14.5px] text-[#b9d0ee]/80">{mid.note}</p>
             </div>
-          </Reveal>
 
-          <Connector />
+            <ForkToThree />
 
-          <div className="relative">
-            <div className="absolute left-[12.5%] right-[12.5%] top-0 hidden h-px bg-[#093e72]/25 md:block" />
-            <div className="grid gap-6 md:grid-cols-4">
-              {rooms.map((r, i) => (
-                <Reveal key={r.name} delay={i * 90}>
-                  <div className="relative border border-[#093e72]/20 bg-white/60 p-6 pt-7 text-center md:mt-6">
-                    <span className="absolute -top-px left-1/2 hidden h-6 w-px -translate-y-full bg-[#093e72]/25 md:block" />
-                    <p className="font-display text-[13.5px] tracking-[0.2em] text-[#7fa8d9]">{r.note}</p>
-                    <p className="mt-2 font-serif-sc text-[17.5px] font-semibold leading-7 text-[#0b2440]">
-                      {r.name}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-              <Reveal delay={270}>
-                <div className="relative border border-dashed border-[#093e72]/30 p-6 pt-7 text-center md:mt-6">
-                  <span className="absolute -top-px left-1/2 hidden h-6 w-px -translate-y-full bg-[#093e72]/25 md:block" />
-                  <p className="font-display text-[13.5px] tracking-[0.2em] text-[#093e72]/50">Office</p>
-                  <p className="mt-2 font-serif-sc text-[17.5px] font-semibold text-[#0b2440]">{office.name}</p>
-                  <p className="mt-1.5 text-[13.5px] leading-6 text-[#0b2440]/55">{office.note}</p>
+            <div className="grid items-stretch gap-6 md:grid-cols-3 md:gap-x-6 md:gap-y-0">
+              {rooms.map((node) => (
+                <div
+                  key={node.name}
+                  className="flex h-full min-h-[148px] flex-col justify-center border border-[#093e72]/20 bg-white/60 p-6 text-center"
+                >
+                  <p className="font-display text-[13.5px] tracking-[0.2em] text-[#7fa8d9]">{node.note}</p>
+                  <p className="mt-2 font-serif-sc text-[17.5px] font-semibold leading-7 text-[#0b2440]">
+                    {node.name}
+                  </p>
                 </div>
-              </Reveal>
-            </div>
-          </div>
+              ))}
 
-          <Connector />
+              <div className="relative col-span-3 hidden h-14 md:block">
+                <div className="grid h-full grid-cols-3 gap-6">
+                  {[0, 1, 2].map((i) => (
+                    <div key={i} className="relative">
+                      <span
+                        className={`absolute left-1/2 -top-px h-[calc(100%+2px)] w-px -translate-x-1/2 ${LINE}`}
+                      />
+                    </div>
+                  ))}
+                </div>
+                <span
+                  className={`absolute top-1/2 h-px ${LINE}`}
+                  style={{
+                    left: "calc((100% - 3rem) / 6)",
+                    right: "calc((100% - 3rem) / 6)",
+                  }}
+                />
+              </div>
 
-          <Reveal>
-            <div className="grid gap-px border border-[#093e72]/15 bg-[#093e72]/15 sm:grid-cols-3">
               {base.map((b) => (
-                <div key={b} className="bg-[#ebe5e0] px-6 py-5 text-center text-[15.5px] text-[#0b2440]/80">
+                <div
+                  key={b}
+                  className="border border-[#093e72]/15 bg-[#ebe5e0] px-5 py-5 text-center text-[15px] leading-6 text-[#0b2440]/80 md:text-[15.5px]"
+                >
                   {b}
                 </div>
               ))}
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
 
         <Reveal className="mt-16 md:mt-20">
           <div className="mb-8 flex items-center gap-5">
@@ -111,8 +116,37 @@ export default function Organization() {
 
 function Connector() {
   return (
-    <div className="flex justify-center py-0">
-      <span className="block h-10 w-px bg-[#093e72]/25 md:h-12" />
+    <div className="flex justify-center">
+      <span className={`block h-10 w-px ${LINE} md:h-12`} />
     </div>
   );
 }
+
+/** 实验室主任 → 三个研究方向 */
+function ForkToThree() {
+  return (
+    <>
+      <div className="flex justify-center md:hidden">
+        <span className={`block h-10 w-px ${LINE}`} />
+      </div>
+      <div className="relative hidden h-12 md:block">
+        <span className={`absolute left-1/2 top-0 h-6 w-px -translate-x-1/2 ${LINE}`} />
+        <span
+          className={`absolute top-6 h-px ${LINE}`}
+          style={{
+            left: "calc((100% - 3rem) / 6)",
+            right: "calc((100% - 3rem) / 6)",
+          }}
+        />
+        <div className="absolute inset-x-0 top-6 grid h-6 grid-cols-3 gap-6">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="relative">
+              <span className={`absolute left-1/2 top-0 h-[calc(100%+1px)] w-px -translate-x-1/2 ${LINE}`} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
