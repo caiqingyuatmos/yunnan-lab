@@ -8,7 +8,7 @@ export default function SectionHeading({
   dark = false,
   intro,
 }: {
-  num: string;
+  num?: string;
   title: string;
   en: string;
   dark?: boolean;
@@ -19,13 +19,15 @@ export default function SectionHeading({
       <div className="mb-14 md:mb-20">
         <div className="flex items-end justify-between gap-6">
           <div className="flex items-baseline gap-5 md:gap-8">
-            <span
-              className={`font-display leading-none text-[64px] md:text-[110px] font-light select-none ${
-                dark ? "text-[#8cb4e7]/40" : "text-[#093e72]/25"
-              }`}
-            >
-              {num}
-            </span>
+            {num ? (
+              <span
+                className={`font-display leading-none text-[64px] md:text-[110px] font-light select-none ${
+                  dark ? "text-[#8cb4e7]/40" : "text-[#093e72]/25"
+                }`}
+              >
+                {num}
+              </span>
+            ) : null}
             <div className="pb-1 md:pb-3">
               <p className={`eyebrow mb-2 md:mb-3 ${dark ? "text-[#8cb4e7]" : "text-[#093e72]"}`}>
                 {en}

@@ -1,5 +1,6 @@
 import Navbar from "../sections/Navbar";
 import Hero from "../sections/Hero";
+import LabFilm from "../sections/LabFilm";
 import Research from "../sections/Research";
 import Team from "../sections/Team";
 import Organization from "../sections/Organization";
@@ -58,6 +59,7 @@ export default function Home() {
       <main>
         <Hero />
         <Mission />
+        <LabFilm />
         <Research />
         <Team />
         <Organization />
